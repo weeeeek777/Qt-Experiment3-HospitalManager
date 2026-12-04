@@ -17,7 +17,6 @@ CMakeLists.txt.user*
 # ---- 运行期生成 ----
 *.db
 *.db-journal
-selftest_report.txt
 shots_err.txt
 
 # ---- 文档临时文件 ----

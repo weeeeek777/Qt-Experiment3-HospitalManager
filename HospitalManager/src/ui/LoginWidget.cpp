@@ -73,7 +73,6 @@ void LoginWidget::setupUi()
     m_userEdit = new QLineEdit(card);
     m_userEdit->setObjectName(QStringLiteral("usernameEdit"));
     m_userEdit->setPlaceholderText(QStringLiteral("请输入用户名"));
-    m_userEdit->setText(QStringLiteral("admin"));
     m_userEdit->setMinimumHeight(32);
 
     m_passwordEdit = new QLineEdit(card);
@@ -114,12 +113,6 @@ void LoginWidget::setupUi()
     buttonRow->addWidget(m_registerButton);
     cardLayout->addLayout(buttonRow);
 
-    cardLayout->addSpacing(6);
-    auto* tip = new QLabel(QStringLiteral("演示账号：admin / 123456"), card);
-    tip->setAlignment(Qt::AlignCenter);
-    tip->setStyleSheet(QStringLiteral("color:#8a94a3;font-size:12px;"));
-    cardLayout->addWidget(tip);
-
     auto* cardRow = new QHBoxLayout;
     cardRow->addStretch(1);
     cardRow->addWidget(card);
@@ -128,20 +121,12 @@ void LoginWidget::setupUi()
 
     outer->addStretch(1);
 
-    // ---------- 页脚：开发者信息（实验要求） ----------
-    auto* footer = new QLabel(AppInfo::developerTag(), this);
-    footer->setObjectName(QStringLiteral("developerFooter"));
-    footer->setAlignment(Qt::AlignCenter);
-    footer->setStyleSheet(QStringLiteral("color:#5b6675;font-size:12px;"));
-    outer->addWidget(footer);
-
     connect(m_loginButton, &QPushButton::clicked, this, &LoginWidget::onLoginClicked);
     connect(m_registerButton, &QPushButton::clicked, this, &LoginWidget::onRegisterClicked);
     connect(m_passwordEdit, &QLineEdit::returnPressed, this, &LoginWidget::onLoginClicked);
     connect(m_userEdit, &QLineEdit::returnPressed, this, &LoginWidget::onLoginClicked);
 
     showHint(QString(), false);
-    m_passwordEdit->setText(QStringLiteral("123456"));
 }
 
 void LoginWidget::setDatabaseAvailable(bool available, const QString& errorText)

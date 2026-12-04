@@ -33,8 +33,7 @@ MainWindow::MainWindow(QWidget* parent)
 
 void MainWindow::setupUi()
 {
-    setWindowTitle(QStringLiteral("%1  —  %2 %3")
-                           .arg(AppInfo::kAppTitle, AppInfo::kStudentName, AppInfo::kStudentId));
+    setWindowTitle(AppInfo::kAppTitle);
     resize(1180, 720);
     setMinimumSize(900, 600);
 
@@ -140,16 +139,6 @@ void MainWindow::setupMenus()
 void MainWindow::setupStatusBar()
 {
     statusBar()->setStyleSheet(QStringLiteral("background:#ffffff;color:#5b6675;"));
-
-    auto* developer = new QLabel(AppInfo::developerTag(), this);
-    developer->setObjectName(QStringLiteral("developerStatusLabel"));
-    developer->setStyleSheet(QStringLiteral("color:#5b6675;padding-right:10px;"));
-    statusBar()->addPermanentWidget(developer);
-
-    auto* database = new QLabel(
-            QStringLiteral("数据库：%1").arg(DatabaseManager::instance().databasePath()), this);
-    database->setStyleSheet(QStringLiteral("color:#8a94a3;padding-right:10px;"));
-    statusBar()->addPermanentWidget(database);
 
     statusBar()->showMessage(DatabaseManager::instance().isOpen()
                                      ? QStringLiteral("数据库已连接，请输入用户名和密码登录")

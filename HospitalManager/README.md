@@ -1,4 +1,4 @@
-# 医院诊疗系统（实验三：QtSQL 数据库模块与 View-Model 结构的使用）
+﻿# 医院诊疗系统（实验三：QtSQL 数据库模块与 View-Model 结构的使用）
 
 东莞理工学院计算机科学与技术学院 · 课程《Qt 应用程序开发》2026 年秋季
 
@@ -18,7 +18,7 @@
 | 采用 MVC 模式实现数据处理与界面分离 | `src/db/`、`src/model/`、`src/ui/` | 视图层不出现任何 SQL；SQL 全部集中在数据访问层和 Model 层 |
 | 支持用户登录检测 | `src/ui/LoginWidget.cpp`、`DatabaseManager::authenticate()` | 区分“用户名不存在”“密码错误”“数据库未连接”三种情况 |
 | 患者信息列表显示、查询、增删改 | `src/ui/PatientWidget.cpp`、`PatientEditDialog.cpp` | 关键字查询（姓名/身份证/手机号）、新增、修改、删除确认 |
-| 界面上显示开发者学号与姓名 | `src/AppInfo.h` | 登录页页脚、状态栏、窗口标题、关于对话框四处展示 |
+| 开发者学号与姓名 | `src/AppInfo.h`、`MainWindow::showAbout()` | 集中一处定义，显示在“帮助 → 关于本程序”，不占工作界面 |
 | 医生信息管理（选做） | `src/ui/DoctorWidget.cpp` | 科室用下拉框绑定，外键由数据库约束兜底 |
 | 科室信息管理（选做） | `src/ui/DepartmentWidget.cpp` | 科室下仍有医生时拒绝删除并说明原因 |
 | 用户操作记录保存与查询（选做） | `src/ui/HistoryWidget.cpp`、`History` 表 | 登录/退出/增删改都会写日志，日志页可查询 |
@@ -48,7 +48,7 @@ HospitalManager/
 ├─ CMakeLists.txt              # 构建脚本（主程序 + 自测程序 + 截图程序）
 ├─ src/
 │  ├─ main.cpp                 # 程序入口：连接数据库、显示主窗口
-│  ├─ AppInfo.h                # 学号/姓名/班级等常量，改这里即可全局生效
+│  ├─ AppInfo.h                # 应用标题、学号/姓名/班级等常量，集中一处定义
 │  ├─ db/
 │  │  └─ DatabaseManager.*     # 数据库访问层：连接、建表、演示数据、登录校验、操作日志
 │  ├─ model/
@@ -103,7 +103,7 @@ HospitalManager/
 数据库文件位置：`<可执行文件目录>/data/hospital.db`，首次运行自动创建并写入演示数据；
 可用环境变量 `HOSPITAL_DB_PATH` 指定其他路径。用 Navicat / DB Browser for SQLite 直接打开该文件即可查看。
 
-演示账号：`admin / 123456`（另有一个 `luobin / 123456`）。
+演示账号：`admin / 123456`（另有一个 `luobin / 123456`）。界面本身不显示这行提示，登录页只保留用户名与密码两栏。
 
 ---
 

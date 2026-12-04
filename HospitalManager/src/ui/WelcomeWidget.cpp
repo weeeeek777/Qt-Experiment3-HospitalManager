@@ -52,14 +52,9 @@ WelcomeWidget::WelcomeWidget(QWidget* parent)
     layout->addLayout(grid);
     layout->addStretch(1);
 
-    auto* tip = new QLabel(QStringLiteral("提示：右上角工具栏可返回上一页、回到首页或打开通用查询"), this);
-    tip->setAlignment(Qt::AlignCenter);
-    tip->setStyleSheet(QStringLiteral("color:#8a94a3;font-size:12px;"));
-    layout->addWidget(tip);
-
-    auto* footer = new QLabel(AppInfo::developerTag(), this);
+    auto* footer = new QLabel(QStringLiteral("v1.0"), this);
     footer->setAlignment(Qt::AlignCenter);
-    footer->setStyleSheet(QStringLiteral("color:#5b6675;font-size:12px;"));
+    footer->setStyleSheet(QStringLiteral("color:#a8b2c1;font-size:11px;"));
     layout->addWidget(footer);
 
     connect(m_departmentButton, &QPushButton::clicked, this, &WelcomeWidget::departmentRequested);
